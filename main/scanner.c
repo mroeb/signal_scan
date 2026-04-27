@@ -1,3 +1,4 @@
+#include "led.h"
 #include "scanner.h"
 #include "esp_wifi.h"
 #include "esp_log.h"
@@ -72,5 +73,6 @@ scan_result_t scanner_run(void) {
     result.best_channel = best_ch;
 
     esp_wifi_set_mode(WIFI_MODE_AP); // back to AP only
+    led_set_congestion(result.count);
     return result;
 }
